@@ -92,6 +92,32 @@ def start_gazebo(context, *args, **kwargs):
     gzclient = read_launch_argument('gzclient', context)
     gazebo_version = read_launch_argument('gazebo_version', context)
     is_public_sim = read_launch_argument('is_public_sim', context)
+    advanced_navigation = read_launch_argument('advanced_navigation', context)
+    docking = read_launch_argument('docking', context)
+    end_effector_left = read_launch_argument('end_effector_left', context)
+    end_effector_right = read_launch_argument('end_effector_right', context)
+
+    if advanced_navigation == 'True' and is_public_sim == 'True':
+        raise RuntimeError(
+            'Advanced navigation is not supported in public simulation. '
+            'Please set advanced_navigation to False.'
+        )
+    if docking == 'True' and is_public_sim == 'True':
+        raise RuntimeError(
+            'Docking is not supported in public simulation. '
+            'Please set docking to False.'
+        )
+    valid_ee_list = ['no-end-effector', 'pal-pro-gripper']
+    if end_effector_left not in valid_ee_list and is_public_sim == 'True':
+        raise RuntimeError(
+            f'end_effector_left: {end_effector_left} not supported in public simulation. '
+            f'Please select one of the following arguments: {valid_ee_list}.'
+        )
+    if end_effector_right not in valid_ee_list and is_public_sim == 'True':
+        raise RuntimeError(
+            f'end_effector_right: {end_effector_right} is not supported in public simulation. '
+            f'Please select one of the following arguments: {valid_ee_list}.'
+        )
 
     packages = ['tiago_pro_description', 'pal_sea_arm_description',
                 'omni_base_description', 'pal_pro_gripper_description',
