@@ -54,6 +54,7 @@ class LaunchArguments(LaunchArgumentsBase):
     has_wrist_camera: DeclareLaunchArgument = TiagoProArgs.has_wrist_camera
     moveit: DeclareLaunchArgument = CommonArgs.moveit
     world_name: DeclareLaunchArgument = CommonArgs.world_name
+    mj_scene_package: DeclareLaunchArgument = CommonArgs.mj_scene_package
     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim
     sim_type: DeclareLaunchArgument = CommonArgs.sim_type
     mj_control: DeclareLaunchArgument = CommonArgs.mj_control
@@ -65,7 +66,8 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
     # Check that the requested MuJoCo scene exists before the xacro is processed
     def check_world_name(context, *args, **kwargs):
         world_name = LaunchConfiguration('world_name').perform(context)
-        scenes_dir = os.path.join(get_package_share_directory('pal_mujoco_scenes'), 'scenes')
+        mj_scene_package = LaunchConfiguration('mj_scene_package').perform(context)
+        scenes_dir = os.path.join(get_package_share_directory(mj_scene_package), 'scenes')
         available_scenes = sorted(
             os.path.splitext(f)[0] for f in os.listdir(scenes_dir) if f.endswith('.xacro'))
         if world_name not in available_scenes:
@@ -121,6 +123,7 @@ def declare_actions(launch_description: LaunchDescription, launch_args: LaunchAr
             'sim_type': LaunchConfiguration('sim_type'),
             'mj_control': LaunchConfiguration('mj_control'),
             'world_name': launch_args.world_name,
+            'mj_scene_package': launch_args.mj_scene_package,
             'ft_sensor_teleop_right': launch_args.ft_sensor_teleop_right,
             'ft_sensor_teleop_left': launch_args.ft_sensor_teleop_left,
             'has_teleop_arms': launch_args.has_teleop_arms,
