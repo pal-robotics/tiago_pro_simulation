@@ -2,6 +2,12 @@
 Changelog for package tiago_pro_mujoco
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* add readme
+* add mj_scene_package argument to launch file
+* Contributors: Francesco D'Orazio, Ortisa Poci
+
 1.19.2 (2026-11-17)
 -------------------
 * remove comment

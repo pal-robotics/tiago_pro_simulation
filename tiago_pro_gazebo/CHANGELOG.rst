@@ -2,6 +2,12 @@
 Changelog for package tiago_pro_gazebo
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* add bridges: gazebo to /tf and vel to gazebo
+* throw errors for private/advanced args in public sim
+* Contributors: francescodorazio
+
 1.19.2 (2026-11-17)
 -------------------
 * Fix gazebo dependencies
